@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Trip Trap Träd — dra ut en planka</title>
+<meta name="description" content="Dra ut plankor ur Kottens torn utan att det faller. Stora plankor, svensk röst, stjärnor och inga förluster. För barn 4–7 år, utan inloggning och utan köp.">
+<meta name="theme-color" content="#7fb069">
+<meta property="og:title" content="Trip Trap Träd — dra ut en planka">
+<meta property="og:description" content="Dra ut en planka i taget. Lutar tornet? Då faller det med ett skratt och byggs om igen.">
+<meta property="og:image" content="delningsbild.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #7fb069; font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    overscroll-behavior: none;
+  }
+  #c { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #sr { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+  .lgr22 {
+    position: fixed; right: 8px; bottom: 6px; opacity: .45;
+    font-size: 12px; color: #2b1d12; text-decoration: none;
+    background: rgba(253,246,230,.75); border-radius: 8px; padding: 2px 6px;
+  }
+
+  .rostkredit { position:fixed; right:8px; bottom:6px; max-width:44vw; font:11px/1.35 "Trebuchet MS",Verdana,sans-serif;
+    color:#4a3f39; opacity:.55; text-align:right; z-index:40; }
+  .rostkredit a { color:inherit; }
+  @media (max-width:520px){ .rostkredit { font-size:10px; max-width:52vw; } }
+</style>
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="sr" aria-live="polite"></div>
+<a class="lgr22" href="larare.html" aria-label="Lärarsida">Lgr22</a>
+<script src="kotten.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="app.js"></script>
+<p class="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice (k2-fsa, CC BY-NC) · Higgs Materials/Boson AI · Meta Llama 3</a></p>
+</body>
+</html>

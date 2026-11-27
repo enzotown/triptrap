@@ -1,0 +1,14 @@
+{
+  "name": "Trip Trap Träd — dra ut en planka",
+  "short_name": "Trip Trap",
+  "description": "Dra ut plankor ur Kottens torn utan att det faller. Spel för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#7fb069",
+  "theme_color": "#7fb069",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
