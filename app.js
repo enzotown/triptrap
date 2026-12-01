@@ -52,6 +52,11 @@ const G = {
   pulls: 0
 };
 
+/* Skolappars kodsnutt: rapportera omgångar */
+function skolStart() { try { window.skolappar?.event('round_start'); } catch (e) {} }
+function skolKlar(pct) { try { window.skolappar?.event('round_done', Math.max(0, Math.min(100, Math.round(pct)))); } catch (e) {} }
+function skolNiva(n) { try { window.skolappar?.event('level', Math.max(1, Math.min(50, Math.round(n)))); } catch (e) {} }
+
 /* ---------------- små hjälpmedel ---------------- */
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -216,6 +221,7 @@ function rebuild() {
 function winStar() {
   G.anim = { kind: 'win', t: 0, dur: 2.4 };
   G.stars++;
+  skolKlar(G.basket / GOAL * 100);
   try { localStorage.setItem('triptrap-stjarnor', String(G.stars)); } catch (e) { }
   G.wave = 1;
   G.msg = 'En stjärna!'; G.msgT = 2.0;
@@ -665,6 +671,7 @@ function update(dt) {
     if (G.anim.t > G.anim.dur) {
       G.anim = null;
       G.basket = 0;
+      skolStart();
       rebuild();
     }
   }
@@ -816,6 +823,7 @@ const stored = (() => { try { return parseInt(localStorage.getItem('triptrap-stj
 G.stars = stored;
 layout();
 newTower();
+skolStart();
 G.msg = 'Dra ut en planka!'; G.msgT = 2.6;
 setTimeout(() => { if (!G.pulls) say('Dra ut en planka!'); }, 700);
 
