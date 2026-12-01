@@ -823,7 +823,9 @@ const stored = (() => { try { return parseInt(localStorage.getItem('triptrap-stj
 G.stars = stored;
 layout();
 newTower();
-skolStart();
+/* kotten.js laddas med defer – rapportera först när den finns i sidan */
+if (document.readyState === 'complete') skolStart();
+else window.addEventListener('load', function () { skolStart(); });
 G.msg = 'Dra ut en planka!'; G.msgT = 2.6;
 setTimeout(() => { if (!G.pulls) say('Dra ut en planka!'); }, 700);
 
